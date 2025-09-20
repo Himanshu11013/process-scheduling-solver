@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Core CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Multi-Core CPU Scheduling Algorithm Simulator</h1>
+            <p>Simulate FCFS, SJF, SRTF, Round Robin, Priority, and MLFQ Scheduling with Multiple Cores</p>
+        </header>
+        
+        <div class="content">
+            <div class="input-section">
+                <h2>Input Parameters</h2>
+                
+                <div class="form-group">
+                    <label for="algorithm">Scheduling Algorithm</label>
+                    <select id="algorithm">
+                        <option value="FCFS">First-Come, First-Served (FCFS)</option>
+                        <option value="SJF">Shortest Job First (Non-preemptive)</option>
+                        <option value="SRTF">Shortest Remaining Time First (Preemptive)</option>
+                        <option value="RR">Round Robin (RR)</option>
+                        <option value="Priority">Priority Scheduling (Non-preemptive)</option>
+                        <option value="PriorityP">Priority Scheduling (Preemptive)</option>
+                        <option value="MLFQ">Multi-Level Feedback Queue (MLFQ)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="core-count">Number of CPU Cores</label>
+                    <select id="core-count">
+                        <option value="1">1 Core</option>
+                        <option value="2" selected>2 Cores</option>
+                        <option value="4">4 Cores</option>
+                        <option value="8">8 Cores</option>
+                    </select>
+                </div>
+                
+                <div id="rr-params" class="algo-params">
+                    <div class="form-group">
+                        <label for="time-quantum">Time Quantum (for RR)</label>
+                        <input type="number" id="time-quantum" min="1" value="2">
+                    </div>
+                </div>
+                
+                <div id="mlfq-params" class="algo-params">
+                    <div class="form-group">
+                        <label for="q1-time">Queue 1 Time Quantum</label>
+                        <input type="number" id="q1-time" min="1" value="4">
+                    </div>
+                    <div class="form-group">
+                        <label for="q2-time">Queue 2 Time Quantum</label>
+                        <input type="number" id="q2-time" min="1" value="8">
+                    </div>
+                    <div class="form-group">
+                        <label for="q3-algo">Queue 3 Algorithm</label>
+                        <select id="q3-algo">
+                            <option value="FCFS">FCFS</option>
+                            <option value="RR">Round Robin</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <h3>Process Details</h3>
+                <div class="notification" id="error-message"></div>
+                <div class="form-group">
+                    <button class="btn-add" id="btn-add-process">Add Process</button>
+                    <button class="btn-remove" id="btn-remove-process">Remove Process</button>
+                </div>
+                
+                <table class="input-table">
+                    <thead>
+                        <tr>
+                            <th>Process</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody id="process-table-body">
+                        <tr>
+                            <td class="process-id">P1</td>
+                            <td><input type="number" class="arrival-time" value="0" min="0" aria-label="P1 Arrival Time"></td>
+                            <td><input type="number" class="burst-time" value="5" min="1" aria-label="P1 Burst Time"></td>
+                            <td><input type="number" class="priority" value="2" min="0" aria-label="P1 Priority"></td>
+                        </tr>
+                        <tr>
+                            <td class="process-id">P2</td>
+                            <td><input type="number" class="arrival-time" value="1" min="0" aria-label="P2 Arrival Time"></td>
+                            <td><input type="number" class="burst-time" value="3" min="1" aria-label="P2 Burst Time"></td>
+                            <td><input type="number" class="priority" value="1" min="0" aria-label="P2 Priority"></td>
+                        </tr>
+                        <tr>
+                            <td class="process-id">P3</td>
+                            <td><input type="number" class="arrival-time" value="2" min="0" aria-label="P3 Arrival Time"></td>
+                            <td><input type="number" class="burst-time" value="8" min="1" aria-label="P3 Burst Time"></td>
+                            <td><input type="number" class="priority" value="3" min="0" aria-label="P3 Priority"></td>
+                        </tr>
+                        <tr>
+                            <td class="process-id">P4</td>
+                            <td><input type="number" class="arrival-time" value="3" min="0" aria-label="P4 Arrival Time"></td>
+                            <td><input type="number" class="burst-time" value="6" min="1" aria-label="P4 Burst Time"></td>
+                            <td><input type="number" class="priority" value="2" min="0" aria-label="P4 Priority"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <button id="btn-run" class="btn-run">Run Simulation</button>
+            </div>
+            
+            <div class="output-section">
+                <h2>Output</h2>
+                
+                <div class="gantt-chart">
+                    <h3>Multi-Core Gantt Chart</h3>
+                    <div class="cores-container" id="cores-container">
+                        <!-- Core visualizations will be generated here -->
+                    </div>
+                </div>
+                
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Process</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>Finish Time</th>
+                            <th>Turnaround Time</th>
+                            <th>Waiting Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                        <!-- Results will be generated here -->
+                    </tbody>
+                </table>
+                
+                <div class="stats">
+                    <div class="stat-box">
+                        <h3>Average Turnaround Time</h3>
+                        <div class="stat-value" id="avg-turnaround">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Average Waiting Time</h3>
+                        <div class="stat-value" id="avg-waiting">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>CPU Utilization</h3>
+                        <div class="stat-value" id="cpu-utilization">0%</div>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Throughput</h3>
+                        <div class="stat-value" id="throughput">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
