@@ -1,6 +1,7 @@
 # Multi-Core CPU Scheduling Simulator
 
 A comprehensive web-based simulator for various CPU scheduling algorithms with multi-core support.
+<img width="1152" height="762" alt="image" src="https://github.com/user-attachments/assets/4936af0e-bb96-4d0e-83f6-d2cfbefec528" />
 
 ## Project Structure
 
